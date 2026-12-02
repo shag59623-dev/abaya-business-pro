@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abaya Business Pro</title>
+<style>
+:root{--bg:#101114;--panel:#1b1c21;--gold:#d4af37;--muted:#a7a7ad;--line:#303137}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f6;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(120deg,#18191d,#29251a);border-bottom:1px solid var(--line)}
+header h1{margin:0;color:var(--gold);font-size:24px}header p{color:var(--muted);margin:8px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#15161a;position:sticky;top:0}
+button{background:var(--gold);color:#171717;border:0;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
+nav button{background:#292a30;color:white}nav button.active{background:var(--gold);color:#161616}
+main{padding:16px;max-width:1100px;margin:auto}.section{display:none}.section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card,.box{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px;margin-bottom:12px}
+.metric{font-size:25px;color:var(--gold);font-weight:bold;margin-top:8px}
+label{display:block;margin:10px 0 5px;color:var(--muted)}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#111216;color:white}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+form button{height:42px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--gold)}
+.tablewrap{overflow:auto}.muted{color:var(--muted)}.danger{background:#8e3131;color:white}.small{font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Abaya Business Pro</h1><p>نظام إدارة تجارة العبايات • نسخة تجريبية محلية</p></header>
+<nav>
+<button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('inventory',this)">المخزون</button><button onclick="show('sales',this)">المبيعات</button><button onclick="show('expenses',this)">المصروفات</button><button onclick="show('reports',this)">التقارير</button>
+</nav>
+<main>
+<section id="home" class="section active">
+<h2>لوحة التحكم</h2><div class="cards">
+<div class="card">عدد المنتجات<div class="metric" id="count">0</div></div>
+<div class="card">إجمالي المبيعات<div class="metric" id="salesTotal">0</div></div>
+<div class="card">إجمالي المصروفات<div class="metric" id="expenseTotal">0</div></div>
+<div class="card">الربح التقريبي<div class="metric" id="profit">0</div></div></div>
+<div class="box"><p class="muted">ابدأ بإضافة منتجاتك ثم سجّل عمليات البيع والمصروفات. البيانات تحفظ في هذا المتصفح.</p></div>
+</section>
+<section id="inventory" class="section"><h2>المخزون</h2><div class="box"><form id="productForm">
+<div><label>اسم المنتج</label><input id="pname" required placeholder="عباية..."></div><div><label>الفئة</label><select id="pcat"><option>عباية</option><option>مقرمة</option><option>برقع</option><option>خمار</option></select></div>
+<div><label>سعر الشراء</label><input id="pcost" type="number" min="0" required></div><div><label>سعر البيع</label><input id="pprice" type="number" min="0" required></div><div><label>الكمية</label><input id="pqty" type="number" min="0" required></div><button>إضافة المنتج</button></form></div>
+<div class="tablewrap box"><table><thead><tr><th>المنتج</th><th>الفئة</th><th>شراء</th><th>بيع</th><th>الكمية</th><th></th></tr></thead><tbody id="products"></tbody></table></div>
+</section>
+<section id="sales" class="section"><h2>تسجيل بيع</h2><div class="box"><form id="saleForm"><div><label>المنتج</label><select id="saleProduct" required></select></div><div><label>الكمية المباعة</label><input id="saleQty" type="number" min="1" value="1" required></div><button>تسجيل البيع</button></form></div><div class="tablewrap box"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>تكلفة البضاعة</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+<section id="expenses" class="section"><h2>المصروفات</h2><div class="box"><form id="expenseForm"><div><label>الوصف</label><input id="edesc" required></div><div><label>المبلغ</label><input id="eamount" type="number" min="0" required></div><button>إضافة مصروف</button></form></div><div class="tablewrap box"><table><thead><tr><th>التاريخ</th><th>الوصف</th><th>المبلغ</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+<section id="reports" class="section"><h2>تقارير مبسطة</h2><div class="box"><p>إجمالي الإيرادات: <b id="rSales">0</b></p><p>تكلفة المنتجات المباعة: <b id="rCost">0</b></p><p>المصروفات: <b id="rExpenses">0</b></p><p>صافي الربح التقريبي: <b id="rProfit">0</b></p></div><button onclick="exportData()">تصدير نسخة JSON</button><button class="danger" onclick="resetData()">مسح بيانات الجهاز</button></section>
+</main>
+<script>
+const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d)),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let products=get('abp_products'),sales=get('abp_sales'),expenses=get('abp_expenses');
+function show(id,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function fmt(n){return Number(n||0).toLocaleString('ar')}
+function render(){document.getElementById('products').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${p.cat}</td><td>${fmt(p.cost)}</td><td>${fmt(p.price)}</td><td>${fmt(p.qty)}</td><td><button class="danger small" onclick="delProduct(${i})">حذف</button></td></tr>`).join('');
+document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${esc(p.name)} — المتاح ${p.qty}</option>`).join('');
+document.getElementById('salesRows').innerHTML=sales.map(s=>`<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td>${fmt(s.cost)}</td></tr>`).join('');
+document.getElementById('expenseRows').innerHTML=expenses.map(e=>`<tr><td>${e.date}</td><td>${esc(e.desc)}</td><td>${fmt(e.amount)}</td></tr>`).join('');
+let rev=sales.reduce((a,s)=>a+s.total,0),cost=sales.reduce((a,s)=>a+s.cost,0),ex=expenses.reduce((a,e)=>a+e.amount,0),profit=rev-cost-ex;
+document.getElementById('count').textContent=fmt(products.length);document.getElementById('salesTotal').textContent=fmt(rev);document.getElementById('expenseTotal').textContent=fmt(ex);document.getElementById('profit').textContent=fmt(profit);
+document.getElementById('rSales').textContent=fmt(rev);document.getElementById('rCost').textContent=fmt(cost);document.getElementById('rExpenses').textContent=fmt(ex);document.getElementById('rProfit').textContent=fmt(profit)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('productForm').onsubmit=e=>{e.preventDefault();products.push({name:pname.value,cat:pcat.value,cost:+pcost.value,price:+pprice.value,qty:+pqty.value});save('abp_products',products);e.target.reset();render()};
+document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let i=+saleProduct.value,p=products[i],q=+saleQty.value;if(!p||q<=0||q>p.qty){alert('تحقق من المنتج والكمية المتاحة');return}p.qty-=q;sales.unshift({date:new Date().toLocaleString('ar'),name:p.name,qty:q,total:q*p.price,cost:q*p.cost});save('abp_products',products);save('abp_sales',sales);e.target.reset();render()};
+document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();expenses.unshift({date:new Date().toLocaleString('ar'),desc:edesc.value,amount:+eamount.value});save('abp_expenses',expenses);e.target.reset();render()};
+function delProduct(i){if(confirm('حذف المنتج؟')){products.splice(i,1);save('abp_products',products);render()}}
+function exportData(){let blob=new Blob([JSON.stringify({products,sales,expenses},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abaya-business-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('سيتم حذف جميع البيانات من هذا المتصفح. هل أنت متأكد؟')){localStorage.removeItem('abp_products');localStorage.removeItem('abp_sales');localStorage.removeItem('abp_expenses');products=[];sales=[];expenses=[];render()}}
+render();
+</script>
+</body></html>
