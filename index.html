@@ -1,68 +1,179 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abaya Business Pro</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>Abaya Business Pro | عباية بزنس برو</title>
 <style>
-:root{--bg:#101114;--panel:#1b1c21;--gold:#d4af37;--muted:#a7a7ad;--line:#303137}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f6;font-family:Tahoma,Arial,sans-serif}
-header{padding:22px 18px;background:linear-gradient(120deg,#18191d,#29251a);border-bottom:1px solid var(--line)}
-header h1{margin:0;color:var(--gold);font-size:24px}header p{color:var(--muted);margin:8px 0 0}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#15161a;position:sticky;top:0}
-button{background:var(--gold);color:#171717;border:0;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
-nav button{background:#292a30;color:white}nav button.active{background:var(--gold);color:#161616}
-main{padding:16px;max-width:1100px;margin:auto}.section{display:none}.section.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card,.box{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px;margin-bottom:12px}
-.metric{font-size:25px;color:var(--gold);font-weight:bold;margin-top:8px}
-label{display:block;margin:10px 0 5px;color:var(--muted)}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#111216;color:white}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
-form button{height:42px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--gold)}
-.tablewrap{overflow:auto}.muted{color:var(--muted)}.danger{background:#8e3131;color:white}.small{font-size:13px}
+:root{
+ --bg:#101114;--surface:#181a20;--surface2:#202229;--surface3:#262932;
+ --gold:#d4af37;--gold2:#f0d879;--text:#f5f3ed;--muted:#a6a8b0;
+ --line:#30333c;--green:#54c69a;--red:#e47777;--blue:#86aef2;
+ --shadow:0 16px 40px rgba(0,0,0,.22);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(212,175,55,.09),transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{background:#15161b;border-left:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px;border-bottom:1px solid var(--line)}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--gold2),#9b7620);display:grid;place-items:center;color:#171717;font-weight:900;font-size:21px;box-shadow:0 7px 22px #d4af3728}
+.brand h1{font-size:15px;margin:0 0 5px;color:var(--gold2);letter-spacing:.2px}
+.brand p{font-size:11px;color:var(--muted);margin:0}
+.nav-label{font-size:10px;color:#777b86;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:7px}
+.nav button{border:1px solid transparent;background:transparent;color:#b9bbc2;text-align:right;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}
+.nav button:hover{background:var(--surface2);color:white}
+.nav button.active{background:linear-gradient(90deg,rgba(212,175,55,.16),rgba(212,175,55,.06));border-color:#806a2d;color:var(--gold2)}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidebar-foot{margin-top:auto;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px}
+.sidebar-foot strong{font-size:12px;display:block;margin-bottom:5px}
+.sidebar-foot span{font-size:10px;color:var(--muted)}
+.main{min-width:0;padding:25px clamp(15px,3vw,38px) 45px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.crumb{font-size:11px;color:var(--muted);margin-bottom:7px}
+.page-title{font-size:24px;margin:0;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status{border:1px solid var(--line);border-radius:30px;padding:9px 12px;color:var(--muted);font-size:11px;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px #54c69a18}
+.avatar{width:38px;height:38px;border-radius:13px;background:#302a1b;color:var(--gold2);display:grid;place-items:center;font-weight:bold;border:1px solid #66552b}
+.section{display:none}.section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.welcome{background:linear-gradient(115deg,#252319,#1b1d22 60%,#202127);border:1px solid #514629;border-radius:22px;padding:25px 27px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.welcome:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #d4af3728;border-radius:50%;left:-55px;top:-110px;box-shadow:0 0 0 25px #d4af3708,0 0 0 55px #d4af3705}
+.welcome small{color:var(--gold2);font-size:11px}
+.welcome h2{font-size:23px;margin:11px 0 8px}
+.welcome p{color:#b8b7af;font-size:12px;line-height:1.9;margin:0;max-width:620px}
+.welcome .welcome-tag{display:inline-flex;margin-top:15px;background:#d4af371a;color:var(--gold2);border:1px solid #8b7335;border-radius:30px;padding:7px 11px;font-size:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px}
+.section-head h3{margin:0;font-size:15px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric-card,.panel{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 25px #00000012}
+.metric-card{padding:17px;min-height:125px;position:relative}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.metric-icon{width:34px;height:34px;border-radius:11px;background:#d4af3717;color:var(--gold2);display:grid;place-items:center;font-size:17px}
+.metric-value{font-size:25px;font-weight:800;color:var(--gold2);margin:14px 0 5px;direction:rtl}
+.metric-note{font-size:10px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:15px}
+.panel{padding:18px;min-width:0}
+.panel h3{font-size:13px;margin:0 0 5px}.panel-sub{font-size:10px;color:var(--muted);margin-bottom:17px}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #41444e;border-radius:13px}
+.empty b{display:block;color:#dedbd2;font-size:12px;margin-bottom:7px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.quick-actions button{background:#24262d;color:#e9e7df;border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:right;font-size:11px}
+.quick-actions button span{display:block;font-size:18px;color:var(--gold2);margin-bottom:8px}
+.page-intro{margin:0 0 18px}.page-intro h2{font-size:20px;margin:0 0 7px}.page-intro p{font-size:11px;color:var(--muted);margin:0}
+.form-panel{margin-bottom:15px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}
+.field label{display:block;color:#b5b6bd;font-size:11px;margin:0 0 7px}
+input,select{width:100%;background:#111318;color:var(--text);border:1px solid #3a3d47;border-radius:10px;padding:12px 11px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4af3717}
+.primary{border:0;background:linear-gradient(135deg,var(--gold2),#bd942b);color:#171717;font-weight:bold;border-radius:10px;padding:12px 16px;min-height:42px}
+.primary:hover{filter:brightness(1.06)}
+.danger{border:1px solid #743b3b;background:#472729;color:#ffc4c4;border-radius:9px;padding:8px 11px;font-size:10px}
+.table-panel{padding:0;overflow:hidden}
+.table-title{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.table-title strong{font-size:12px}.table-title span{font-size:10px;color:var(--muted)}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{padding:13px 15px;border-bottom:1px solid #30333b;text-align:right;font-size:11px;white-space:nowrap}
+th{color:var(--gold2);font-weight:600;background:#1c1e24}
+td{color:#dedee2}tbody tr:hover{background:#ffffff05}tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;background:#d4af3718;color:var(--gold2);font-size:10px}
+.report-list{display:grid;gap:0}.report-row{display:flex;justify-content:space-between;gap:15px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:12px}.report-row:last-child{border:0}.report-row span{color:var(--muted)}.report-row strong{color:var(--gold2)}
+.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.mobile-head{display:none}
+.footer-note{text-align:center;color:#666a73;font-size:10px;margin-top:30px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-head{display:flex;position:sticky;top:0;z-index:5;background:#15161bf2;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px;overflow:auto}.mobile-head button{white-space:nowrap;background:transparent;color:#b9bbc2;border:1px solid transparent;padding:9px 11px;border-radius:9px;font-size:11px}.mobile-head button.active{background:#d4af371a;color:var(--gold2);border-color:#806a2d}.main{padding-top:17px}}
+@media(max-width:650px){.topbar{align-items:flex-start}.page-title{font-size:20px}.status{display:none}.welcome{padding:20px}.welcome h2{font-size:19px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:13px;min-height:115px}.metric-value{font-size:22px}.content-grid{grid-template-columns:1fr}.section-head{margin-top:20px}.panel{padding:14px}.table-title{padding:14px}.top-actions{gap:6px}}
 </style>
 </head>
 <body>
-<header><h1>Abaya Business Pro</h1><p>نظام إدارة تجارة العبايات • نسخة تجريبية محلية</p></header>
-<nav>
-<button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('inventory',this)">المخزون</button><button onclick="show('sales',this)">المبيعات</button><button onclick="show('expenses',this)">المصروفات</button><button onclick="show('reports',this)">التقارير</button>
-</nav>
-<main>
-<section id="home" class="section active">
-<h2>لوحة التحكم</h2><div class="cards">
-<div class="card">عدد المنتجات<div class="metric" id="count">0</div></div>
-<div class="card">إجمالي المبيعات<div class="metric" id="salesTotal">0</div></div>
-<div class="card">إجمالي المصروفات<div class="metric" id="expenseTotal">0</div></div>
-<div class="card">الربح التقريبي<div class="metric" id="profit">0</div></div></div>
-<div class="box"><p class="muted">ابدأ بإضافة منتجاتك ثم سجّل عمليات البيع والمصروفات. البيانات تحفظ في هذا المتصفح.</p></div>
-</section>
-<section id="inventory" class="section"><h2>المخزون</h2><div class="box"><form id="productForm">
-<div><label>اسم المنتج</label><input id="pname" required placeholder="عباية..."></div><div><label>الفئة</label><select id="pcat"><option>عباية</option><option>مقرمة</option><option>برقع</option><option>خمار</option></select></div>
-<div><label>سعر الشراء</label><input id="pcost" type="number" min="0" required></div><div><label>سعر البيع</label><input id="pprice" type="number" min="0" required></div><div><label>الكمية</label><input id="pqty" type="number" min="0" required></div><button>إضافة المنتج</button></form></div>
-<div class="tablewrap box"><table><thead><tr><th>المنتج</th><th>الفئة</th><th>شراء</th><th>بيع</th><th>الكمية</th><th></th></tr></thead><tbody id="products"></tbody></table></div>
-</section>
-<section id="sales" class="section"><h2>تسجيل بيع</h2><div class="box"><form id="saleForm"><div><label>المنتج</label><select id="saleProduct" required></select></div><div><label>الكمية المباعة</label><input id="saleQty" type="number" min="1" value="1" required></div><button>تسجيل البيع</button></form></div><div class="tablewrap box"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>تكلفة البضاعة</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
-<section id="expenses" class="section"><h2>المصروفات</h2><div class="box"><form id="expenseForm"><div><label>الوصف</label><input id="edesc" required></div><div><label>المبلغ</label><input id="eamount" type="number" min="0" required></div><button>إضافة مصروف</button></form></div><div class="tablewrap box"><table><thead><tr><th>التاريخ</th><th>الوصف</th><th>المبلغ</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
-<section id="reports" class="section"><h2>تقارير مبسطة</h2><div class="box"><p>إجمالي الإيرادات: <b id="rSales">0</b></p><p>تكلفة المنتجات المباعة: <b id="rCost">0</b></p><p>المصروفات: <b id="rExpenses">0</b></p><p>صافي الربح التقريبي: <b id="rProfit">0</b></p></div><button onclick="exportData()">تصدير نسخة JSON</button><button class="danger" onclick="resetData()">مسح بيانات الجهاز</button></section>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">ب</div><div><h1>ABAYA BUSINESS PRO</h1><p>إدارة تجارتك بثقة</p></div></div>
+ <div><div class="nav-label">القائمة الرئيسية</div><nav class="nav">
+  <button class="active" onclick="show('home',this)"><span class="ico">⌂</span>لوحة التحكم</button>
+  <button onclick="show('inventory',this)"><span class="ico">▦</span>إدارة المخزون</button>
+  <button onclick="show('sales',this)"><span class="ico">↗</span>المبيعات</button>
+  <button onclick="show('expenses',this)"><span class="ico">⇩</span>المصروفات</button>
+  <button onclick="show('reports',this)"><span class="ico">▤</span>التقارير المالية</button>
+ </nav></div>
+ <div class="sidebar-foot"><strong>نسخة تجريبية محلية</strong><span>تُحفظ البيانات على هذا الجهاز والمتصفح فقط.</span></div>
+</aside>
+<div class="mobile-head" id="mobileNav">
+ <button class="active" onclick="show('home',this)">⌂ الرئيسية</button><button onclick="show('inventory',this)">▦ المخزون</button><button onclick="show('sales',this)">↗ المبيعات</button><button onclick="show('expenses',this)">⇩ المصروفات</button><button onclick="show('reports',this)">▤ التقارير</button>
+</div>
+<main class="main">
+ <div class="topbar"><div><div class="crumb">عباية بزنس برو　/　إدارة المتجر</div><h1 class="page-title" id="pageTitle">لوحة التحكم</h1></div><div class="top-actions"><div class="status"><i class="dot"></i> النظام يعمل محليًا</div><div class="avatar">م</div></div></div>
+ <section id="home" class="section active">
+  <div class="welcome"><small>مرحبًا بك في نظامك التجاري</small><h2>إدارة أذكى لتجارة العبايات</h2><p>تابع منتجاتك ومبيعاتك ومصروفاتك من مكان واحد. ابدأ بإضافة مخزونك، ثم سجّل عمليات البيع لمتابعة أداء تجارتك.</p><span class="welcome-tag">✦ إصدار تجريبي — Abaya Business Pro</span></div>
+  <div class="section-head"><div><h3>ملخص النشاط التجاري</h3><p>نظرة سريعة على أرقام متجرك</p></div></div>
+  <div class="metrics">
+   <div class="metric-card"><div class="metric-top"><span>عدد المنتجات</span><span class="metric-icon">▦</span></div><div class="metric-value" id="count">0</div><div class="metric-note">الأصناف المسجلة في المخزون</div></div>
+   <div class="metric-card"><div class="metric-top"><span>إجمالي المبيعات</span><span class="metric-icon">↗</span></div><div class="metric-value" id="salesTotal">0</div><div class="metric-note">قيمة عمليات البيع المسجلة</div></div>
+   <div class="metric-card"><div class="metric-top"><span>إجمالي المصروفات</span><span class="metric-icon">⇩</span></div><div class="metric-value" id="expenseTotal">0</div><div class="metric-note">المصروفات المسجلة</div></div>
+   <div class="metric-card"><div class="metric-top"><span>صافي الربح التقريبي</span><span class="metric-icon">◇</span></div><div class="metric-value" id="profit">0</div><div class="metric-note">الإيرادات ناقص التكلفة والمصروفات</div></div>
+  </div>
+  <div class="content-grid">
+   <div class="panel"><h3>آخر المبيعات</h3><div class="panel-sub">أحدث عمليات البيع المسجلة</div><div id="recentSales" class="empty"><b>لا توجد مبيعات بعد</b>ستظهر هنا أحدث عمليات البيع.</div></div>
+   <div class="panel"><h3>إجراءات سريعة</h3><div class="panel-sub">انتقل مباشرة إلى القسم المطلوب</div><div class="quick-actions">
+    <button onclick="go('inventory')"><span>＋</span>إضافة منتج</button><button onclick="go('sales')"><span>↗</span>تسجيل بيع</button><button onclick="go('expenses')"><span>⇩</span>إضافة مصروف</button><button onclick="go('reports')"><span>▤</span>عرض التقارير</button>
+   </div></div>
+  </div>
+ </section>
+ <section id="inventory" class="section">
+  <div class="page-intro"><h2>إدارة المخزون</h2><p>أضف منتجاتك وتابع الكميات وأسعار الشراء والبيع.</p></div>
+  <div class="panel form-panel"><form id="productForm">
+   <div class="field"><label>اسم المنتج</label><input id="pname" required placeholder="مثال: عباية كلاسيكية"></div>
+   <div class="field"><label>الفئة</label><select id="pcat"><option>عباية</option><option>مقرمة</option><option>برقع</option><option>خمار</option></select></div>
+   <div class="field"><label>سعر الشراء</label><input id="pcost" type="number" min="0" required placeholder="0"></div>
+   <div class="field"><label>سعر البيع</label><input id="pprice" type="number" min="0" required placeholder="0"></div>
+   <div class="field"><label>الكمية</label><input id="pqty" type="number" min="0" required placeholder="0"></div>
+   <button class="primary">＋ إضافة المنتج</button>
+  </form></div>
+  <div class="panel table-panel"><div class="table-title"><strong>قائمة المنتجات</strong><span id="productCount">0 منتج</span></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>الفئة</th><th>سعر الشراء</th><th>سعر البيع</th><th>الكمية</th><th>الإجراء</th></tr></thead><tbody id="products"></tbody></table></div></div>
+ </section>
+ <section id="sales" class="section">
+  <div class="page-intro"><h2>المبيعات</h2><p>سجّل البيع وسيتم خصم الكمية من المخزون تلقائيًا.</p></div>
+  <div class="panel form-panel"><form id="saleForm"><div class="field"><label>المنتج</label><select id="saleProduct" required></select></div><div class="field"><label>الكمية المباعة</label><input id="saleQty" type="number" min="1" value="1" required></div><button class="primary">＋ تسجيل عملية البيع</button></form></div>
+  <div class="panel table-panel"><div class="table-title"><strong>سجل المبيعات</strong><span>العمليات المسجلة</span></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>تكلفة البضاعة</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+ </section>
+ <section id="expenses" class="section">
+  <div class="page-intro"><h2>المصروفات</h2><p>سجّل مصروفات المتجر لمتابعة صافي الربح بصورة أوضح.</p></div>
+  <div class="panel form-panel"><form id="expenseForm"><div class="field"><label>وصف المصروف</label><input id="edesc" required placeholder="مثال: إيجار المحل"></div><div class="field"><label>المبلغ</label><input id="eamount" type="number" min="0" required placeholder="0"></div><button class="primary">＋ إضافة المصروف</button></form></div>
+  <div class="panel table-panel"><div class="table-title"><strong>سجل المصروفات</strong><span>المبالغ المسجلة</span></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>الوصف</th><th>المبلغ</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+ </section>
+ <section id="reports" class="section">
+  <div class="page-intro"><h2>التقارير المالية</h2><p>ملخص الإيرادات والتكاليف والمصروفات وصافي الربح التقريبي.</p></div>
+  <div class="panel"><div class="report-list"><div class="report-row"><span>إجمالي الإيرادات</span><strong id="rSales">0</strong></div><div class="report-row"><span>تكلفة المنتجات المباعة</span><strong id="rCost">0</strong></div><div class="report-row"><span>إجمالي المصروفات</span><strong id="rExpenses">0</strong></div><div class="report-row"><span>صافي الربح التقريبي</span><strong id="rProfit">0</strong></div></div>
+   <div class="report-actions"><button class="primary" onclick="exportData()">↓ تصدير نسخة احتياطية JSON</button><button class="danger" onclick="resetData()">مسح بيانات هذا الجهاز</button></div>
+  </div>
+ </section>
+ <div class="footer-note">Abaya Business Pro © 2026 — نظام تجريبي لإدارة تجارة العبايات</div>
 </main>
+</div>
 <script>
-const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d)),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let products=get('abp_products'),sales=get('abp_sales'),expenses=get('abp_expenses');
-function show(id,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+const titles={home:'لوحة التحكم',inventory:'إدارة المخزون',sales:'المبيعات',expenses:'المصروفات',reports:'التقارير المالية'};
+function show(id,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button,.mobile-head button').forEach(x=>x.classList.remove('active'));document.querySelectorAll(`button[onclick*="show('${id}'"]`).forEach(x=>x.classList.add('active'));document.getElementById('pageTitle').textContent=titles[id]}
+function go(id){show(id)}
 function fmt(n){return Number(n||0).toLocaleString('ar')}
-function render(){document.getElementById('products').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${p.cat}</td><td>${fmt(p.cost)}</td><td>${fmt(p.price)}</td><td>${fmt(p.qty)}</td><td><button class="danger small" onclick="delProduct(${i})">حذف</button></td></tr>`).join('');
-document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${esc(p.name)} — المتاح ${p.qty}</option>`).join('');
-document.getElementById('salesRows').innerHTML=sales.map(s=>`<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td>${fmt(s.cost)}</td></tr>`).join('');
-document.getElementById('expenseRows').innerHTML=expenses.map(e=>`<tr><td>${e.date}</td><td>${esc(e.desc)}</td><td>${fmt(e.amount)}</td></tr>`).join('');
-let rev=sales.reduce((a,s)=>a+s.total,0),cost=sales.reduce((a,s)=>a+s.cost,0),ex=expenses.reduce((a,e)=>a+e.amount,0),profit=rev-cost-ex;
-document.getElementById('count').textContent=fmt(products.length);document.getElementById('salesTotal').textContent=fmt(rev);document.getElementById('expenseTotal').textContent=fmt(ex);document.getElementById('profit').textContent=fmt(profit);
-document.getElementById('rSales').textContent=fmt(rev);document.getElementById('rCost').textContent=fmt(cost);document.getElementById('rExpenses').textContent=fmt(ex);document.getElementById('rProfit').textContent=fmt(profit)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('productForm').onsubmit=e=>{e.preventDefault();products.push({name:pname.value,cat:pcat.value,cost:+pcost.value,price:+pprice.value,qty:+pqty.value});save('abp_products',products);e.target.reset();render()};
-document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let i=+saleProduct.value,p=products[i],q=+saleQty.value;if(!p||q<=0||q>p.qty){alert('تحقق من المنتج والكمية المتاحة');return}p.qty-=q;sales.unshift({date:new Date().toLocaleString('ar'),name:p.name,qty:q,total:q*p.price,cost:q*p.cost});save('abp_products',products);save('abp_sales',sales);e.target.reset();render()};
-document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();expenses.unshift({date:new Date().toLocaleString('ar'),desc:edesc.value,amount:+eamount.value});save('abp_expenses',expenses);e.target.reset();render()};
-function delProduct(i){if(confirm('حذف المنتج؟')){products.splice(i,1);save('abp_products',products);render()}}
-function exportData(){let blob=new Blob([JSON.stringify({products,sales,expenses},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abaya-business-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function resetData(){if(confirm('سيتم حذف جميع البيانات من هذا المتصفح. هل أنت متأكد؟')){localStorage.removeItem('abp_products');localStorage.removeItem('abp_sales');localStorage.removeItem('abp_expenses');products=[];sales=[];expenses=[];render()}}
-render();
-</script>
-</body></html>
+function render(){
+ document.getElementById('products').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td><span class="pill">${esc(p.cat)}</span></td><td>${fmt(p.cost)}</td><td>${fmt(p.price)}</td><td>${fmt(p.qty)}</td><td><button class="danger" onclick="delProduct(${i})">حذف</button></td></tr>`).join('');
+ document.getElementById('productCount').textContent=fmt(products.length)+' منتج';
+ document.getElementById('saleProduct').innerHTML=products.length?products.map((p,i)=>`<option value="${i}" ${p.qty<1?'disabled':''}>${esc(p.name)} — المتاح ${fmt(p.qty)}</option>`).join(''):'<option value="">أضف منتجات أولًا</option>';
+ document.getElementById('salesRows').innerHTML=sales.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.name)}</td><td>${fmt(s.qty)}</td><td>${fmt(s.total)}</td><td>${fmt(s.cost)}</td></tr>`).join('');
+ document.getElementById('expenseRows').innerHTML=expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${fmt(e.amount)}</td></tr>`).join('');
+ let rev=sales.reduce((a,s)=>a+Number(s.total),0),cost=sales.reduce((a,s)=>a+Number(s.cost),0),ex=expenses.reduce((a,e)=>a+Number(e.amount),0),profit=rev-cost-ex;
+ document.getElementById('count').textContent=fmt(products.length);document.getElementById('salesTotal').textContent=fmt(rev);document.getElementById('expenseTotal').textContent=fmt(ex);document.getElementById('profit').textContent=fmt(profit);
+ document.getElementById('rSales').textContent=fmt(rev);document.getElementById('rCost').textContent=fmt(cost);document.getElementById('rExpenses').textContent=fmt(ex);document.getElementById('rProfit').textContent=fmt(profit);
+ const recent=document.getElementById('recentSales');recent.innerHTML=sales.length?`<div class="tablewrap"><table><thead><tr><th>المنتج</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>${sales.slice(0,4).map(s=>`<tr><td>${esc(s.name)}</td><td>${fmt(s.qty)}</td><td>${fmt(s.total)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>لا توجد مبيعات بعد</b>ستظهر هنا أحدث عمليات البيع.</div>';
+}
+document.getElementById('productForm').onsubmit=e=>{e.preventDefault();products.push({name:document.getElementById('pname').value.trim(),cat:document.getElementById('pcat').value,cost:+document.getElementById('pcost').value,price:+document.getElementById('pprice').value,qty:+document.getElementById('pqty').value});save('abp_products',products);e.target.reset();render()};
+document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let i=+document.getElementById('saleProduct').value,p=products[i],q=+document.getElementById('saleQty').value;if(!p||q<=0||q>p.qty){alert('تحقق من المنتج والكمية المتاحة');return}p.qty-=q;sales.unshift({date:new Date().toLocaleString('ar'),name:p.name,qty:q,total:q*p.price,cost:q*p.cost});save('abp_products',products);save('abp_sales',sales);e.target.reset();render()};
+document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();expenses.unshift({date:new Date().toLocaleString('ar'),desc:document.getElementById('edesc').value.trim(),amount:+document.getElementById('eamount').value});save('abp_expenses',expenses);e.t
